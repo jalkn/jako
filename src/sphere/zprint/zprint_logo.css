@@ -1,0 +1,149 @@
+/* Reset default spacing and set border-box sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Brand color palette and snappy easing curve */
+:root {
+  --bg: #000000;
+  --cyan: #1BBAE2;
+  --white: #FFFFFF;
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Full-viewport dark canvas and base typography */
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* Center the logo and tagline vertically and horizontally */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+/* Bounding container that clips the scan-line sweep */
+.logo-wrap {
+  position: relative;
+  width: min(92vw, 960px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Ambient pulsing glow behind the Z */
+.z-glow {
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  width: 24%;
+  height: 90%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.10) 45%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  animation: glowIn 1.1s var(--ease-snap) 0.15s forwards, glowPulse 3.6s ease-in-out 1.4s infinite;
+}
+
+/* Foreground slot that holds the inlined SVG above the glow */
+.logo-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Responsive SVG sizing */
+.logo-slot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Base styling and hidden initial state for all logo polygons */
+#zprint_1_ polygon {
+  fill: var(--white);
+  fill-rule: evenodd;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Cyan accent color for the Z glyph polygons */
+#z-main,
+#z-foot {
+  fill: var(--cyan);
+}
+
+/* Staggered entrance animations for each letter segment */
+#z-main   { animation: slashIn   0.60s var(--ease-snap) 0.05s forwards; }
+#z-foot   { animation: wedgeUp   0.45s var(--ease-snap) 0.34s forwards; }
+#letter-p { animation: slashIn   0.55s var(--ease-snap) 0.22s forwards; }
+#r-main   { animation: slashIn   0.55s var(--ease-snap) 0.30s forwards; }
+#r-foot   { animation: wedgeDrop 0.42s var(--ease-snap) 0.52s forwards; }
+#letter-i { animation: slashIn   0.50s var(--ease-snap) 0.38s forwards; }
+#n-main   { animation: slashIn   0.55s var(--ease-snap) 0.45s forwards; }
+#n-wedge  { animation: wedgeDrop 0.42s var(--ease-snap) 0.64s forwards; }
+#t-top    { animation: barSlide  0.45s var(--ease-snap) 0.54s forwards; }
+#t-stem   { animation: wedgeDrop 0.45s var(--ease-snap) 0.68s forwards; }
+
+/* Diagonal cyan light sweep passing across the logo */
+.scan-line {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(27, 186, 226, 0.22) 48%,
+    rgba(27, 186, 226, 0.36) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: sweep 0.9s var(--ease-snap) 0.95s forwards;
+}
+
+/* Subheading tagline below the logo */
+.tagline {
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: taglineIn 0.65s var(--ease-snap) 0.9s forwards;
+}
+
+/* Motion keyframes for letter entrances, light sweep, glow, and tagline */
+@keyframes slashIn   { from { opacity: 0; transform: translate(-38px, 28px); } to { opacity: 1; transform: translate(0, 0); } }
+@keyframes wedgeUp   { from { opacity: 0; transform: translate(-18px, 22px); } to { opacity: 1; transform: translate(0, 0); } }
+@keyframes wedgeDrop { from { opacity: 0; transform: translate(18px, -24px); } to { opacity: 1; transform: translate(0, 0); } }
+@keyframes barSlide  { from { opacity: 0; transform: translateX(-40px); }      to { opacity: 1; transform: translate(0, 0); } }
+@keyframes sweep     { from { transform: translateX(-110%); }                  to { transform: translateX(110%); } }
+@keyframes glowIn    { to { opacity: 1; } }
+@keyframes glowPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+@keyframes taglineIn { to { opacity: 1; transform: translateY(0); } }
+
+/* Accessibility: disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #zprint_1_ polygon, .z-glow, .tagline {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scan-line { display: none; }
+}

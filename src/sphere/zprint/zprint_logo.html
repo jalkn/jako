@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZPRINT — Motion Logo</title>
+
+  <!-- External stylesheet controlling colors, glows, and keyframe motion -->
+  <link rel="stylesheet" href="./zprint_logo.css">
+</head>
+<body>
+  <!-- Full-screen centered presentation stage -->
+  <main class="stage">
+    <!-- Logo container that anchors the glow and clips the scan-line sweep -->
+    <div class="logo-wrap" aria-label="ZPRINT">
+      <!-- Ambient background glow positioned behind the Z -->
+      <div class="z-glow" aria-hidden="true"></div>
+
+      <!-- Inline SVG slot (embedded directly for server-free file:// preview) -->
+      <div id="logo-slot" class="logo-slot">
+<!-- Master vector geometry for the ZPRINT logo (viewBox defines coordinate space) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1397.8 457" role="img" aria-label="ZPRINT logo">
+  <!-- Main logo group targeted by CSS animations -->
+  <g id="zprint_1_">
+    <!-- Letter Z: main diagonal stroke and bottom foot -->
+    <polygon id="z-main"   points="246.9,160.5 404.5,160.6 217.8,296.5 170.2,296.5 318.8,188.5 230.7,188.5"/>
+    <polygon id="z-foot"   points="342.7,268.5 326.5,296.5 239.4,296.5 278,268.5"/>
+
+    <!-- Letter P -->
+    <polygon id="letter-p" points="374.5,296.5 421.5,216.5 519.8,216.5 535.9,188.5 437,188.5 453,160.5 583.5,161 535.9,244.5 437.9,242.5 406.5,296.5"/>
+
+    <!-- Letter R: main body and angled leg -->
+    <polygon id="r-main"   points="555.3,296.5 602.3,216.5 700.6,216.5 716.8,188.5 617.9,188.5 633.8,160.5 764.3,161 716.8,244.5 618.8,242.5 587.3,296.5"/>
+    <polygon id="r-foot"   points="702.3,256.5 725.4,296.5 693,296.5 669.9,256.5"/>
+
+    <!-- Letter I -->
+    <polygon id="letter-i" points="861.3,160.4 828.8,160.4 750.3,296.6 782.6,296.6"/>
+
+    <!-- Letter N: main peak and right wedge -->
+    <polygon id="n-main"   points="831.2,296.6 909.4,161.6 988,296.5 954.3,296.5 909.6,216.8 863.6,296.6"/>
+    <polygon id="n-wedge"  points="1032.8,160.5 1065.2,160.4 994.7,282.5 978.7,254.2"/>
+
+    <!-- Letter T: top crossbar and vertical stem -->
+    <polygon id="t-top"    points="1096.2,160.5 1227.6,160.4 1211.4,188.5 1079.9,188.5"/>
+    <polygon id="t-stem"   points="1153.7,202.7 1121.4,202.7 1067.2,296.5 1099.5,296.4"/>
+  </g>
+</svg>
+
+      </div>
+
+      <!-- Animated diagonal light sweep overlay -->
+      <div class="scan-line" aria-hidden="true"></div>
+    </div>
+
+    <!-- Brand tagline displayed beneath the logo -->
+    <p class="tagline">DESIGN. VISUALIZE. PRODUCE.</p>
+  </main>
+</body>
+</html>
